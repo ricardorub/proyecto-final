@@ -1,0 +1,892 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>EsSalud Digital Responsivo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script>document.documentElement.lang = "es";</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* ---------- Puente Bootstrap ----------
+   Bootstrap 5.3 se carga antes de este CSS. Aquí se le pasan los colores, tipografías y radios de la
+   página mediante sus propias variables (--bs-*), y se neutralizan los pocos valores de su «reboot»
+   que cambiarían la apariencia original. Así los componentes de Bootstrap se ven idénticos al diseño. */
+:root {
+  --bs-body-font-family: var(--font);
+  --bs-body-font-size: 1.0625rem;
+  --bs-body-line-height: 1.55;
+  --bs-body-color: var(--fg);
+  --bs-body-bg: var(--bg);
+  --bs-border-color: var(--line);
+  --bs-link-color-rgb: 0, 97, 107;
+  --bs-link-hover-color-rgb: 0, 97, 107;
+}
+:root { scroll-behavior: auto; }
+h1, h2, h3 { font-weight: 700; }
+b, strong { font-weight: bold; }
+small { font-size: smaller; }
+legend { float: none; width: auto; }
+legend + * { clear: none; }
+label { display: inline; }
+input, button { margin: revert; }
+button { border-radius: revert; }
+svg, img { vertical-align: baseline; }
+dl, ol, ul { margin-top: revert; margin-bottom: revert; }
+ol, ul { padding-left: revert; }
+dt { font-weight: revert; }
+dd { margin-bottom: revert; margin-left: revert; }
+table { caption-side: top; }
+caption { padding-top: 0; color: inherit; }
+th { text-align: revert; }
+.btn { --bs-btn-focus-box-shadow: none; --bs-btn-disabled-opacity: 1; text-align: revert; vertical-align: baseline; user-select: auto; }
+.btn-primary {
+  --bs-btn-color: var(--on-primary); --bs-btn-bg: var(--primary); --bs-btn-border-color: var(--primary);
+  --bs-btn-hover-color: var(--on-primary); --bs-btn-hover-bg: var(--primary); --bs-btn-hover-border-color: var(--primary);
+  --bs-btn-active-color: var(--on-primary); --bs-btn-active-bg: var(--primary); --bs-btn-active-border-color: var(--primary);
+}
+.btn-secondary {
+  --bs-btn-color: var(--primary); --bs-btn-bg: var(--surface); --bs-btn-border-color: var(--primary);
+  --bs-btn-hover-color: var(--primary); --bs-btn-hover-bg: var(--surface); --bs-btn-hover-border-color: var(--primary);
+  --bs-btn-active-color: var(--primary); --bs-btn-active-bg: var(--surface); --bs-btn-active-border-color: var(--primary);
+}
+.btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+/* Componentes de Bootstrap usados en el marcado, ajustados a la paleta de la página */
+.navbar { --bs-navbar-padding-x: 0; --bs-navbar-padding-y: 0; }
+.lead { font-weight: inherit; }
+.chip { line-height: inherit; text-align: inherit; }
+.alert { --bs-alert-margin-bottom: 0; --bs-alert-border: 0; }
+.form-control:focus { color: var(--fg); background-color: var(--surface); border-color: var(--muted); box-shadow: none; }
+.field .form-control:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+</style>
+<style>
+/* Layout: una columna de lectura (máx. 46rem) bajo una cabecera institucional; cada paso es una vista con su h1. */
+:root {
+  --bg: #F1F5F6;
+  --surface: #FFFFFF;
+  --surface-2: #E6EEF1;
+  --fg: #0F2233;
+  --muted: #45525F;
+  --line: #B9C7D0;
+  --primary: #1B3A6F;
+  --on-primary: #FFFFFF;
+  --accent: #00616B;
+  --focus: #B45309;
+  --ok-bg: #DCFCE7; --ok-fg: #14532D;
+  --warn-bg: #FEF3C7; --warn-fg: #7A3109;
+  --err-fg: #A51C1C; --err-bg: #FDECEC;
+  --note-bg: #EEF0FF; --note-fg: #2E2A7A; --note-line: #6B66C9;
+  --day-off: #5B6670;
+  --font: "Atkinson Hyperlegible", Verdana, Tahoma, sans-serif;
+  --step: 1rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1620; --surface: #142230; --surface-2: #1B2D3E; --fg: #E9EFF3; --muted: #AEBBC6; --line: #3B5063;
+    --primary: #9CC1F5; --on-primary: #0C1620; --accent: #6FD3DC; --focus: #FDBA74;
+    --ok-bg: #12331F; --ok-fg: #9BE7B4; --warn-bg: #3A2A0B; --warn-fg: #FCD87A;
+    --err-fg: #FFB4AB; --err-bg: #3B1515; --note-bg: #22234A; --note-fg: #D5D3FF; --note-line: #8F8AE6;
+    --day-off: #A5B1BC; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C1620; --surface: #142230; --surface-2: #1B2D3E; --fg: #E9EFF3; --muted: #AEBBC6; --line: #3B5063;
+  --primary: #9CC1F5; --on-primary: #0C1620; --accent: #6FD3DC; --focus: #FDBA74;
+  --ok-bg: #12331F; --ok-fg: #9BE7B4; --warn-bg: #3A2A0B; --warn-fg: #FCD87A;
+  --err-fg: #FFB4AB; --err-bg: #3B1515; --note-bg: #22234A; --note-fg: #D5D3FF; --note-line: #8F8AE6;
+  --day-off: #A5B1BC; color-scheme: dark;
+}
+html.texto-grande { font-size: 125%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 1.0625rem; line-height: 1.55; }
+* { box-sizing: border-box; }
+.wrap { max-width: 46rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.0625rem; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--primary); color: var(--on-primary); padding: .6rem 1rem; border-radius: 8px; z-index: 20; font-weight: 700; }
+.skip:focus { top: 12px; }
+
+/* Cabecera */
+.topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; padding-block: .75rem; }
+.brand { display: flex; align-items: center; gap: .6rem; color: var(--fg); text-decoration: none; }
+.brand svg { flex: none; }
+.brand b { display: block; font-size: 1.15rem; color: var(--primary); }
+.brand small { display: block; color: var(--muted); font-size: .85rem; }
+.tools { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tool { font: inherit; font-size: .9rem; min-height: 44px; padding: .4rem .8rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.tool[aria-pressed="true"] { border-color: var(--primary); background: var(--surface-2); font-weight: 700; }
+.tool[aria-pressed="true"]::before { content: "✓ "; }
+.mainnav { background: var(--primary); }
+.mainnav ul { list-style: none; margin: 0 auto; display: flex; flex-wrap: wrap; gap: .25rem; padding-block: .35rem; }
+.mainnav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; color: var(--on-primary); text-decoration: none; border-radius: 8px; font-weight: 700; }
+.mainnav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.mainnav :focus-visible { outline-color: var(--on-primary); }
+
+main { padding-block: 1.5rem 3rem; }
+main:focus { outline: none; }
+.view { display: flex; flex-direction: column; gap: 1.25rem; }
+.lead { color: var(--muted); font-size: 1.05rem; }
+.eyebrow { font-size: .85rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.demo-flag { font-size: .85rem; color: var(--muted); }
+
+/* Botones */
+.btn { font: inherit; font-weight: 700; min-height: 48px; padding: .7rem 1.2rem; border-radius: 10px; border: 2px solid var(--primary); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; text-decoration: none; }
+.btn-primary { background: var(--primary); color: var(--on-primary); }
+.btn-secondary { background: var(--surface); color: var(--primary); }
+.btn[aria-disabled="true"] { background: var(--surface-2); color: var(--muted); border-color: var(--line); cursor: not-allowed; }
+.btn-block { width: 100%; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.back { align-self: flex-start; font-weight: 700; }
+
+/* Tarjetas */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
+.hero-cta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--primary); color: var(--on-primary); border-radius: 14px; padding: 1.1rem 1.3rem; text-decoration: none; font-size: 1.25rem; font-weight: 700; min-height: 64px; }
+.hero-cta span.sub { display: block; font-size: .95rem; font-weight: 400; }
+.hero-cta:focus-visible { outline-offset: 4px; }
+.hero-cta .chev { color: var(--on-primary); }
+[tabindex="-1"]:focus:not(:focus-visible), h1[tabindex="-1"]:focus { outline: none; }
+.linklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
+.rowlink { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1.1rem; color: var(--fg); text-decoration: none; min-height: 56px; }
+.rowlink b { display: block; }
+.rowlink .meta { color: var(--muted); font-size: .95rem; }
+.chev { flex: none; color: var(--primary); }
+.infolist { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.infolist li { background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: .75rem 1rem; color: var(--muted); }
+
+/* Chips de estado: texto + ícono, nunca solo color */
+.chip { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .65rem; border-radius: 999px; font-size: .9rem; font-weight: 700; white-space: nowrap; }
+.chip-ok { background: var(--ok-bg); color: var(--ok-fg); }
+.chip-warn { background: var(--warn-bg); color: var(--warn-fg); }
+.chip-neutral { background: var(--surface-2); color: var(--fg); }
+
+/* Pasos */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; counter-reset: paso; }
+.steps li { counter-increment: paso; font-size: .9rem; color: var(--muted); border-top: 4px solid var(--line); padding-top: .4rem; }
+.steps li::before { content: counter(paso) ". "; font-weight: 700; }
+.steps li.done { color: var(--fg); border-top-color: var(--accent); }
+.steps li.done::after { content: " ✓"; }
+.steps li[aria-current="step"] { color: var(--fg); font-weight: 700; border-top-color: var(--primary); border-top-width: 6px; }
+
+/* Formularios */
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: .6rem; }
+legend { font-weight: 700; font-size: 1.15rem; margin-bottom: .6rem; padding: 0; }
+.field { display: flex; flex-direction: column; gap: .35rem; }
+.field label { font-weight: 700; }
+.field input[type="search"] { font: inherit; min-height: 48px; padding: .6rem .8rem; border: 2px solid var(--muted); border-radius: 10px; background: var(--surface); color: var(--fg); }
+.hint { color: var(--muted); font-size: .95rem; }
+.option { position: relative; display: flex; gap: .8rem; align-items: flex-start; background: var(--surface); border: 2px solid var(--line); border-radius: 12px; padding: .85rem 1rem; cursor: pointer; }
+.option input { width: 1.4rem; height: 1.4rem; margin-top: .15rem; accent-color: var(--primary); flex: none; }
+.option:has(input:checked) { border-color: var(--primary); background: var(--surface-2); }
+.option .desc { display: block; color: var(--muted); font-size: .95rem; }
+.option:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+.option input:focus-visible { outline: none; }
+.error { display: flex; gap: .5rem; align-items: flex-start; color: var(--err-fg); background: var(--err-bg); border-radius: 10px; padding: .7rem .9rem; font-weight: 700; }
+.status-msg { display: flex; gap: .5rem; align-items: flex-start; color: var(--warn-fg); background: var(--warn-bg); border: 1.5px solid var(--warn-fg); border-radius: 10px; padding: .7rem .9rem; }
+.status-msg.strong { font-weight: 700; }
+.check { display: flex; gap: .7rem; align-items: center; background: var(--surface); border: 2px solid var(--line); border-radius: 12px; padding: .8rem 1rem; font-weight: 700; cursor: pointer; }
+.check input { width: 1.5rem; height: 1.5rem; accent-color: var(--primary); flex: none; }
+
+/* Médicos */
+.doctor h2 { font-size: 1.15rem; }
+.doctor dl, .detail dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .25rem .9rem; }
+.doctor dt, .detail dt { color: var(--muted); }
+.doctor dd, .detail dd { margin: 0; font-weight: 700; min-width: 0; }
+
+/* Calendario */
+.cal-wrap { overflow-x: auto; }
+.cal { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 19rem; }
+.cal caption { text-align: left; font-weight: 700; font-size: 1.15rem; padding-bottom: .5rem; }
+.cal th { font-size: .9rem; color: var(--muted); padding: .3rem 0; }
+.cal td { text-align: center; padding: .2rem; }
+.day { font: inherit; width: 100%; max-width: 3rem; aspect-ratio: 1; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.day-none { color: var(--day-off); font-weight: 400; }
+button.day { cursor: pointer; background: var(--surface); color: var(--fg); border: 2px solid var(--primary); }
+button.day.sold { border: 2px dashed var(--line); color: var(--day-off); text-decoration: line-through; text-decoration-thickness: 2px; cursor: not-allowed; background: transparent; }
+button.day[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+.legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .95rem; }
+.legend li { display: flex; align-items: center; gap: .45rem; }
+.legend .sw { width: 1.6rem; height: 1.6rem; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 700; }
+.sw-free { border: 2px solid var(--primary); }
+.sw-sold { border: 2px dashed var(--line); text-decoration: line-through; color: var(--day-off); }
+.sw-sel { background: var(--primary); color: var(--on-primary); }
+.hours { display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: .5rem; }
+.hour { display: flex; align-items: center; gap: .5rem; border: 2px solid var(--line); border-radius: 10px; padding: .6rem .8rem; background: var(--surface); cursor: pointer; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hour input { width: 1.2rem; height: 1.2rem; accent-color: var(--primary); }
+.hour:has(input:checked) { border-color: var(--primary); background: var(--surface-2); }
+.hour:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+.hour input:focus-visible { outline: none; }
+
+/* Resumen y consentimiento */
+.change { font-weight: 700; justify-self: end; }
+.summary dl { margin: 0; }
+.sumrow { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.sumrow:last-child { border-bottom: 0; }
+.sumrow dt { color: var(--muted); font-size: .95rem; }
+.sumrow dd { margin: 0; font-weight: 700; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; }
+.consent { background: var(--warn-bg); color: var(--fg); border-radius: 14px; padding: 1rem 1.2rem; display: flex; flex-direction: column; gap: .6rem; }
+.consent h2 { color: var(--warn-fg); font-size: 1.1rem; }
+.consent ul { margin: 0; padding-left: 1.2rem; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .6rem .9rem; }
+details summary { cursor: pointer; font-weight: 700; color: var(--accent); min-height: 32px; }
+details[open] summary { margin-bottom: .5rem; }
+
+/* Confirmación */
+.done-badge { width: 4rem; height: 4rem; border-radius: 999px; background: var(--ok-bg); color: var(--ok-fg); display: flex; align-items: center; justify-content: center; }
+.code { font-size: 1.4rem; font-weight: 700; letter-spacing: .05em; font-variant-numeric: tabular-nums; }
+
+/* Pestañas */
+.tablist { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+.tab { font: inherit; font-weight: 700; min-height: 48px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; padding: .4rem .6rem; }
+.tab[aria-selected="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.tab[aria-selected="true"]::before { content: "✓ "; }
+.rx-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; }
+.rx dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .2rem .8rem; }
+.rx dt { color: var(--muted); }
+.rx dd { margin: 0; font-weight: 700; min-width: 0; }
+.empty { background: var(--surface); border: 1px dashed var(--line); border-radius: 14px; padding: 1.2rem; color: var(--muted); }
+.pickup { background: var(--surface-2); border-left: 0; border-radius: 14px; padding: 1rem 1.2rem; display: flex; flex-direction: column; gap: .5rem; }
+.pickup ul { margin: 0; padding-left: 1.2rem; }
+
+/* Notas de mejora (se pueden ocultar) */
+.nota { display: flex; gap: .55rem; align-items: flex-start; background: var(--note-bg); color: var(--note-fg); border: 1.5px dashed var(--note-line); border-radius: 10px; padding: .55rem .8rem; font-size: .92rem; }
+.nota b { white-space: nowrap; }
+html.sin-notas .nota { display: none; }
+
+/* Diálogos */
+dialog { border: 0; border-radius: 16px; padding: 0; max-width: min(34rem, calc(100vw - 32px)); width: 100%; background: var(--surface); color: var(--fg); box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+dialog::backdrop { background: rgba(8, 18, 28, .6); }
+.dlg { padding: 1.3rem 1.4rem; display: flex; flex-direction: column; gap: .9rem; }
+.dlg ol, .dlg ul { margin: 0; padding-left: 1.3rem; display: grid; gap: .4rem; }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+footer .wrap { padding-block: 1.2rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .view { animation: entra .18s ease-out; }
+  @keyframes entra { from { transform: translateY(4px); } to { transform: none; } }
+}
+@media (max-width: 30rem) {
+  h1 { font-size: 1.5rem; }
+}
+
+/* ---------- Proyecto final: diseño responsivo ----------
+   Móvil  < 48rem (768 px): barra inferior, hoja inferior para la hora, botón fijo abajo, deslizar pestañas.
+   Tablet 48–75rem (768–1199 px): riel de navegación lateral, tarjetas en 2 columnas.
+   Escritorio ≥ 75rem (1200 px): menú superior, contenido ancho, resumen «Tu cita» al costado. */
+.topbar .mainnav ul.wrap { justify-content: flex-start; padding-block: .35rem; }
+.mainnav a, .nav-btn { gap: .5rem; }
+.mainnav svg, .nav-btn svg { flex: none; }
+.nav-btn { font: inherit; display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; color: var(--on-primary); background: transparent; border: 0; border-radius: 8px; font-weight: 700; cursor: pointer; }
+.nav-ayuda, .lbl-corta { display: none; }
+.back, .change, a.rx-link { display: inline-flex; align-items: center; min-height: 44px; }
+details summary { min-height: 44px; display: flex; align-items: center; }
+.accesos { --bs-gutter-x: .75rem; --bs-gutter-y: .75rem; }
+.hero-cta.alt { background: var(--surface); color: var(--primary); border: 2px solid var(--primary); }
+.hero-cta.alt .chev { color: var(--primary); }
+.hero-cta.alt .sub { color: var(--fg); }
+.inicio-grid { --bs-gutter-x: 1.25rem; --bs-gutter-y: 1.25rem; }
+.flujo { display: grid; gap: 1.25rem; align-items: start; }
+.flujo-main { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+.resumen { display: none; }
+.resumen dl { margin: 0; display: grid; gap: .6rem; }
+.resumen dt { color: var(--muted); font-size: .9rem; }
+.resumen dd { margin: 0; font-weight: 700; }
+.resumen dd.vacio { font-weight: 400; color: var(--muted); }
+.resumen-strip { background: var(--surface-2); border-radius: 12px; padding: .7rem 1rem; font-weight: 700; }
+.fecha-grid { display: grid; gap: 1.25rem; align-items: start; }
+.cal-col { display: flex; flex-direction: column; gap: .9rem; min-width: 0; }
+.hora-trigger { display: none; font: inherit; width: 100%; min-height: 60px; align-items: center; gap: .8rem; text-align: left; background: var(--surface); color: var(--fg); border: 2px solid var(--accent); border-radius: 14px; padding: .6rem 1rem; cursor: pointer; }
+.hora-trigger .t { flex: 1; }
+.hora-trigger small { display: block; color: var(--muted); font-size: .85rem; }
+.cta-bar { display: flex; flex-direction: column; gap: .6rem; }
+.solo-tactil { display: none; }
+@media (pointer: coarse) { .solo-tactil { display: block; } }
+#panel-rx { touch-action: pan-y; }
+
+
+/* Hoja inferior (bottom sheet) */
+dialog.sheet { margin: auto 0 0; width: 100%; max-width: 100%; border-radius: 22px 22px 0 0; padding-bottom: env(safe-area-inset-bottom, 0px); touch-action: none; }
+.sheet-handle { width: 100%; height: 28px; display: flex; justify-content: center; align-items: center; cursor: grab; }
+.sheet-handle::before { content: ""; width: 48px; height: 5px; border-radius: 3px; background: var(--line); }
+.sheet .dlg { padding-top: 0; }
+.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.icon-btn { font: inherit; width: 48px; height: 48px; flex: none; border-radius: 999px; border: 0; background: var(--surface-2); color: var(--fg); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.sheet-list { display: grid; gap: .5rem; }
+.sheet-list .hour { min-height: 52px; }
+@media (prefers-reduced-motion: no-preference) {
+  dialog.sheet[open] { animation: sube .22s ease-out; }
+  @keyframes sube { from { transform: translateY(40px); opacity: .6; } to { transform: none; opacity: 1; } }
+}
+
+/* Móvil */
+@media (max-width: 47.99rem) {
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  body.en-flujo { padding-bottom: 0; }
+  .brand small { display: none; }
+  .tools .tool { font-size: .85rem; padding: .3rem .7rem; }
+  #btn-ayuda { display: none; }
+  .mainnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body.en-flujo .mainnav { display: none; }
+  .mainnav ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 0; max-width: none; }
+  .mainnav a, .nav-btn { flex-direction: column; justify-content: center; gap: .15rem; min-height: 68px; width: 100%; padding: .3rem 0; color: var(--muted); font-size: .8rem; border-radius: 0; }
+  .mainnav a svg, .nav-btn svg { width: 26px; height: 26px; padding: 2px 14px; box-sizing: content-box; border-radius: 999px; }
+  .mainnav a[aria-current="page"] { color: var(--primary); text-decoration: none; }
+  .mainnav a[aria-current="page"] svg { background: var(--surface-2); }
+  .mainnav :focus-visible { outline-color: var(--focus); outline-offset: -4px; }
+  .nav-ayuda { display: block; }
+  .lbl-larga { display: none; } .lbl-corta { display: inline; }
+  .steps { grid-template-columns: repeat(4, 1fr); }
+  .steps li { font-size: 0; padding-top: 0; }
+  .steps li::before, .steps li.done::after { content: none; }
+  .hours-inline { display: none; }
+  .hora-trigger { display: flex; }
+  .cta-bar { position: sticky; bottom: 0; z-index: 5; margin-inline: -16px; padding: .75rem 16px calc(.9rem + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--line); }
+  .cal { min-width: 0; }
+  .day { max-width: 2.9rem; min-width: 44px; }
+}
+
+/* Tablet y escritorio */
+@media (min-width: 48rem) {
+  .tablist { max-width: 36rem; }
+  .hours { grid-template-columns: repeat(3, 1fr); }
+  .hours .hour { min-height: 52px; }
+}
+
+/* Tablet: riel de navegación lateral */
+@media (min-width: 48rem) and (max-width: 74.99rem) {
+  body { padding-left: 96px; }
+  .wrap { max-width: 50rem; }
+  .mainnav { position: fixed; top: 0; bottom: 0; left: 0; width: 96px; z-index: 10; background: var(--surface); border-right: 1px solid var(--line); padding-top: 1rem; }
+  .mainnav ul { flex-direction: column; flex-wrap: nowrap; height: 100%; gap: .5rem; padding: 0; align-items: center; }
+  .mainnav a, .nav-btn { flex-direction: column; justify-content: center; gap: .2rem; width: 84px; min-height: 72px; padding: .3rem; color: var(--muted); font-size: .8rem; text-align: center; }
+  .mainnav a svg, .nav-btn svg { width: 26px; height: 26px; padding: 3px 16px; box-sizing: content-box; border-radius: 999px; }
+  .mainnav a[aria-current="page"] { color: var(--primary); text-decoration: none; }
+  .mainnav a[aria-current="page"] svg { background: var(--surface-2); }
+  .mainnav :focus-visible { outline-color: var(--focus); outline-offset: -2px; }
+  .nav-ayuda { display: block; margin-top: auto; padding-bottom: 1rem; }
+  #btn-ayuda { display: none; }
+  .lbl-larga { display: none; } .lbl-corta { display: inline; }
+  .resumen-strip { display: block; }
+  .cta-bar { flex-direction: row-reverse; }
+}
+
+/* Escritorio */
+@media (min-width: 75rem) {
+  .wrap { max-width: 72rem; }
+  .mainnav ul { gap: .5rem; }
+  .flujo { grid-template-columns: minmax(0, 1fr) 20rem; }
+  .resumen { display: flex; position: sticky; top: 1rem; }
+  .resumen-strip { display: none; }
+  .fecha-grid { grid-template-columns: minmax(0, 1fr) 15rem; }
+  .fecha-grid .hours { grid-template-columns: 1fr 1fr; }
+  .cta-bar { flex-direction: row-reverse; justify-content: flex-start; }
+  .cta-bar .btn-block { width: auto; min-width: 14rem; }
+}
+</style>
+
+<a class="skip" href="#main">Saltar al contenido principal</a>
+
+<header class="topbar">
+  <div class="container wrap d-flex flex-wrap align-items-center justify-content-between">
+    <a class="brand d-flex align-items-center" href="#inicio">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 9h12a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 15v8M16 19h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span><b>EsSalud Digital</b><small>Versión web responsiva · proyecto final, Grupo 2</small></span>
+    </a>
+    <div class="tools d-flex flex-wrap gap-2" role="group" aria-label="Opciones de visualización">
+      <button type="button" class="tool" id="btn-texto" aria-pressed="false">Texto grande</button>
+      <button type="button" class="tool" id="btn-notas" aria-pressed="true">Notas de diseño</button>
+      <button type="button" class="tool" id="btn-ayuda" aria-haspopup="dialog" data-ayuda>Ayuda</button>
+    </div>
+  </div>
+  <nav class="mainnav navbar" aria-label="Menú principal">
+    <ul class="wrap nav w-100">
+      <li class="nav-item"><a href="#inicio" data-nav="inicio"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></a></li>
+      <li class="nav-item"><a href="#cita-especialidad" data-nav="cita"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="lbl-larga">Agendar cita</span><span class="lbl-corta">Citas</span></a></li>
+      <li class="nav-item"><a href="#recetas" data-nav="recetas"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg><span class="lbl-larga">Mis recetas</span><span class="lbl-corta">Recetas</span></a></li>
+      <li class="nav-item nav-ayuda"><button type="button" class="nav-btn" aria-haspopup="dialog" data-ayuda><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg><span>Ayuda</span></button></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="container wrap" id="app"></div>
+</main>
+
+<footer>
+  <div class="container wrap">
+    <p>Prototipo académico del curso Interacción Hombre Máquina (UTP, 2026). Todos los datos de pacientes, médicos y recetas son ficticios. No reemplaza a la plataforma oficial.</p>
+  </div>
+</footer>
+
+<div id="anuncio" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<dialog id="dlg-ayuda" aria-labelledby="ayuda-titulo">
+  <div class="dlg">
+    <h2 id="ayuda-titulo">Cómo usar EsSalud Digital</h2>
+    <ol>
+      <li>Usa <b>Agendar cita</b> para reservar en tu centro de salud en 4 pasos.</li>
+      <li>En <b>Mis recetas</b> ves qué medicamentos tienes por recoger y dónde.</li>
+      <li>Con el teclado: <b>Tab</b> avanza, <b>Mayús + Tab</b> retrocede, <b>Enter</b> o <b>Espacio</b> activan y las <b>flechas</b> se mueven dentro del calendario y de las pestañas.</li>
+    </ol>
+    <p class="nota"><b>B16</b><span>Esta ayuda se cierra con <b>Esc</b> o con el botón, y mientras está abierta el teclado no actúa sobre la página de fondo.</span></p>
+    <div class="actions"><button type="button" class="btn btn-primary" data-close>Entendido, cerrar</button></div>
+  </div>
+</dialog>
+
+<dialog id="dlg-horas" class="sheet" aria-labelledby="horas-titulo">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <div class="dlg">
+    <div class="sheet-head"><div><h2 id="horas-titulo">Elige la hora</h2><p class="hint" id="horas-sub"></p></div><button type="button" class="icon-btn" data-close aria-label="Cerrar"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <fieldset><legend class="visually-hidden">Horas disponibles</legend><div class="sheet-list" id="sheet-list"></div></fieldset>
+    <p class="hint">Puedes cerrar esta hoja deslizándola hacia abajo o con el botón «Cerrar».</p>
+    <button type="button" class="btn btn-primary btn-block" id="btn-confirmar-hora">Confirmar hora</button>
+  </div>
+</dialog>
+
+<dialog id="dlg-pdf" aria-labelledby="pdf-titulo">
+  <div class="dlg">
+    <h2 id="pdf-titulo">Receta en PDF</h2>
+    <p id="pdf-texto"></p>
+    <p class="hint">En la plataforma real, este botón abre el PDF de la receta con texto seleccionable y etiquetas para el lector de pantalla.</p>
+    <div class="actions"><button type="button" class="btn btn-primary" data-close>Cerrar</button></div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var app = $("#app");
+  var root = document.documentElement;
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function nota(id, texto) { return '<p class="nota"><b>' + id + '</b><span>' + texto + '</span></p>'; }
+  var CHEV = '<svg class="chev" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ICON_OK = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ICON_CLOCK = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  var ICON_ALERT = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v6M12 16.5v.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+
+  /* ---------- Datos de ejemplo (ficticios) ---------- */
+  var CENTRO = "CAP II Surquillo";
+  var ESPECIALIDADES = [
+    { id: "medicina-general", nombre: "Medicina general", desc: "Chequeos y malestares comunes" },
+    { id: "cardiologia", nombre: "Cardiología", desc: "Corazón y presión arterial" },
+    { id: "oftalmologia", nombre: "Oftalmología", desc: "Vista y ojos" },
+    { id: "odontologia", nombre: "Odontología", desc: "Dientes y encías" },
+    { id: "nutricion", nombre: "Nutrición", desc: "Alimentación y peso" },
+    { id: "psicologia", nombre: "Psicología", desc: "Bienestar emocional" }
+  ];
+  var MEDICOS = [
+    { id: "ramirez", nombre: "Dra. Lucía Ramírez", consultorio: "Consultorio 4", cupo: "martes 10 de noviembre, 09:20" },
+    { id: "salinas", nombre: "Dr. Marco Salinas", consultorio: "Consultorio 7", cupo: "jueves 12 de noviembre, 10:40" },
+    { id: "torres", nombre: "Dra. Valeria Torres", consultorio: "Consultorio 2", cupo: "martes 17 de noviembre, 08:00" }
+  ];
+  var DISPONIBLES = [10, 12, 13, 17, 19, 20, 24, 26];
+  var AGOTADOS = [9, 11, 16, 18, 23, 25, 27, 30];
+  var HORAS = ["08:00", "08:20", "09:20", "10:40", "11:00", "11:20"];
+  var DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  var RECETAS = [
+    { id: "rx-oftalmologia", periodo: "mes", especialidad: "Oftalmología", estado: "recoger", lugar: "H. N. Edgardo Rebagliati Martins", medico: "Dra. Ana Torres",
+      emitida: "2 nov 2026", limite: "23 nov 2026", med: "Lágrimas artificiales · gotas para los ojos (frasco de 10 ml)",
+      uso: "1 gota cada 6 horas en ambos ojos durante 15 días.", cantidad: "1 frasco",
+      farmacia: "Farmacia del H. N. Edgardo Rebagliati Martins, 1.er piso", horario: "Lunes a sábado de 7:00 a. m. a 7:00 p. m." },
+    { id: "rx-medicina", periodo: "mes", especialidad: "Medicina general", estado: "entregada", lugar: CENTRO, medico: "Dr. Marco Salinas",
+      emitida: "4 nov 2026", entregada: "5 nov 2026", med: "Paracetamol 500 mg · tabletas",
+      uso: "1 tableta cada 8 horas solo si hay dolor, por un máximo de 3 días.", cantidad: "9 tabletas",
+      farmacia: "Farmacia del " + CENTRO, horario: "Lunes a viernes de 7:00 a. m. a 6:00 p. m." },
+    { id: "rx-cardiologia", periodo: "anteriores", especialidad: "Cardiología", estado: "entregada", lugar: CENTRO, medico: "Dra. Lucía Ramírez",
+      emitida: "14 oct 2026", entregada: "15 oct 2026", med: "Losartán 50 mg · tabletas",
+      uso: "1 tableta cada 24 horas, por la mañana, durante 30 días.", cantidad: "30 tabletas",
+      farmacia: "Farmacia del " + CENTRO, horario: "Lunes a viernes de 7:00 a. m. a 6:00 p. m." }
+  ];
+
+  var estado = { esp: null, med: null, dia: null, hora: null, acepta: false, tab: "mes", rx: null, foco: null };
+
+  function espNombre() { var e = ESPECIALIDADES.find(function (x) { return x.id === estado.esp; }); return e ? e.nombre : ""; }
+  function med() { return MEDICOS.find(function (m) { return m.id === estado.med; }); }
+  function fechaTexto(d) { var dt = new Date(2026, 10, d); return DIAS[dt.getDay()] + " " + d + " de noviembre"; }
+
+  function pasos(n) {
+    var nombres = ["Especialidad", "Médico", "Fecha y hora", "Confirmar"];
+    return '<p class="eyebrow text-uppercase fw-bold">Agendar cita · Paso ' + n + ' de 4</p><ol class="steps list-unstyled" aria-label="Pasos para agendar una cita">' +
+      nombres.map(function (t, i) {
+        var k = i + 1;
+        if (k < n) return '<li class="done">' + t + '<span class="visually-hidden"> (completado)</span></li>';
+        if (k === n) return '<li aria-current="step">' + t + '</li>';
+        return '<li>' + t + '</li>';
+      }).join("") + '</ol>';
+  }
+
+  /* Resumen «Tu cita»: columna lateral en escritorio, franja plegada en tablet y móvil */
+  function flujo(principal) {
+    var m = med();
+    var filas = [["Especialidad", espNombre()], ["Médico", m ? m.nombre + " · " + m.consultorio : ""],
+      ["Fecha y hora", estado.dia ? fechaTexto(estado.dia) + (estado.hora ? ", " + estado.hora : "") : ""], ["Lugar", CENTRO]];
+    var corto = filas.slice(0, 3).filter(function (f) { return f[1]; }).map(function (f) { return f[1]; }).join(" · ");
+    var aside = '<section class="resumen card" aria-labelledby="h-resumen"><h2 id="h-resumen">Tu cita</h2><dl>' +
+      filas.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd' + (f[1] ? '' : ' class="vacio"') + '>' + (f[1] || 'Por elegir') + '</dd></div>'; }).join("") +
+      '</dl><p class="hint">Puedes volver a cualquier paso sin perder lo elegido.</p></section>';
+    var strip = corto ? '<p class="resumen-strip"><span class="visually-hidden">Tu cita hasta ahora: </span>' + corto + '</p>' : '';
+    return strip + '<div class="flujo"><div class="flujo-main">' + principal + '</div>' + aside + '</div>';
+  }
+  function esMovil() { return window.matchMedia("(max-width: 47.99rem)").matches; }
+
+  /* ---------- Vistas ---------- */
+  var VISTAS = {
+    inicio: function () {
+      return '<section class="view" aria-labelledby="h1">' +
+        '<div><p class="eyebrow text-uppercase fw-bold">Mi salud</p><h1 id="h1" tabindex="-1">Hola, Juan</h1><p class="lead">Asegurado de ejemplo · Centro asignado: ' + CENTRO + '</p></div>' +
+        nota("B01 · B02", "Todo el contenido es HTML real: el lector de pantalla lee cada opción con su nombre y su función, sin activar nada antes.") +
+        '<div class="accesos row"><div class="col-md-6"><a class="hero-cta h-100" href="#cita-especialidad"><span>Agendar cita<span class="sub">En tu centro de salud, en 4 pasos</span></span>' + CHEV + '</a></div>' +
+        '<div class="col-md-6"><a class="hero-cta alt h-100" href="#recetas"><span>Ver mis recetas<span class="sub">1 por recoger antes del 23 nov</span></span>' + CHEV + '</a></div></div>' +
+        nota("Responsivo", "En celular el menú es una barra inferior al alcance del pulgar; en tablet, un riel a la izquierda; en escritorio, va arriba. Las opciones y su orden son las mismas en los tres tamaños.") +
+        '<div class="inicio-grid row"><section class="view col-xl-6" aria-labelledby="h-citas"><h2 id="h-citas">Citas</h2>' +
+        '<div class="card"><p class="meta" style="color:var(--muted)">Próxima cita</p><p><b>Cardiología · martes 17 de noviembre, 10:30 a. m.</b></p><p>' + CENTRO + ' · Consultorio 4</p></div></section>' +
+        '<section class="view col-xl-6" aria-labelledby="h-ordenes"><h2 id="h-ordenes">Órdenes médicas</h2><ul class="linklist list-unstyled">' +
+        '<li><a class="rowlink" href="#recetas"><span><b>Mis recetas</b><span class="meta">1 receta por recoger</span></span>' + CHEV + '</a></li></ul>' +
+        '<p class="hint">Exámenes, descansos médicos y referencias no forman parte de este prototipo.</p></section></div>' +
+        nota("B09 · B10", "Con la tecla Tab se llega a todas las opciones, en el orden en que se leen, y el foco se ve con un contorno naranja de 3 px.") +
+        nota("B11", "La página se puede ampliar con los dedos o con Ctrl + al 200 % sin perder contenido. El botón «Texto grande» de arriba también agranda todo.") +
+        '</section>';
+    },
+
+    "cita-especialidad": function () {
+      var lista = ESPECIALIDADES.map(function (e) {
+        return '<label class="option" data-nombre="' + esc(e.nombre.toLowerCase()) + '"><input type="radio" name="esp" value="' + e.id + '"' + (estado.esp === e.id ? " checked" : "") + '><span><b>' + e.nombre + '</b><span class="desc">' + e.desc + '</span></span></label>';
+      }).join("");
+      return '<section class="view" aria-labelledby="h1">' + pasos(1) +
+        '<div><h1 id="h1" tabindex="-1">¿Qué especialidad necesitas?</h1><p class="lead">Centro de salud: ' + CENTRO + ' · Atención presencial</p></div>' +
+        flujo('<form id="f-esp" class="view" novalidate>' +
+        '<div class="field"><label for="buscar-esp">Busca una especialidad</label><input type="search" class="form-control" id="buscar-esp" autocomplete="off" aria-describedby="buscar-ayuda"><span id="buscar-ayuda" class="hint">Escribe parte del nombre, por ejemplo «cardio».</span></div>' +
+        '<div id="err-esp" class="error alert" hidden>' + ICON_ALERT + '<span>Elige una especialidad para continuar.</span></div>' +
+        '<fieldset aria-describedby="conteo-esp"><legend>Especialidades disponibles</legend><p id="conteo-esp" class="hint">' + ESPECIALIDADES.length + ' especialidades</p>' + lista + '</fieldset>' +
+        nota("B12 · B03", "Textos con contraste de 4,5:1 o más. El buscador tiene su etiqueta visible, no solo un texto de ejemplo dentro del campo.") +
+        nota("Responsivo", "En celular «Continuar» queda fijo abajo, en la zona del pulgar; en escritorio, el resumen «Tu cita» acompaña cada paso a la derecha.") +
+        '<div class="cta-bar"><button type="submit" class="btn btn-primary btn-block">Continuar</button></div></form>') + '</section>';
+    },
+
+    "cita-medico": function () {
+      if (!estado.esp) return null;
+      var cards = MEDICOS.map(function (m) {
+        return '<article class="card doctor" aria-labelledby="m-' + m.id + '"><h2 id="m-' + m.id + '">' + m.nombre + '</h2>' +
+          '<dl><dt>Especialidad</dt><dd>' + espNombre() + '</dd><dt>Lugar</dt><dd>' + CENTRO + ', ' + m.consultorio + '</dd><dt>Modalidad</dt><dd><span class="badge rounded-pill chip chip-neutral">Presencial</span></dd><dt>Primer cupo</dt><dd>' + m.cupo + '</dd></dl>' +
+          '<button type="button" class="btn btn-primary" data-medico="' + m.id + '">Elegir<span class="visually-hidden"> a ' + m.nombre + '</span></button></article>';
+      }).join("");
+      return '<section class="view" aria-labelledby="h1">' + pasos(2) +
+        '<a class="back" href="#cita-especialidad">‹ Cambiar especialidad</a>' +
+        '<div><h1 id="h1" tabindex="-1">Elige a tu médico</h1><p class="lead">' + espNombre() + ' · ' + MEDICOS.length + ' médicos con cupo</p></div>' +
+        flujo(nota("B02 · B09", "Cada médico tiene un botón «Elegir» que se alcanza con Tab y que el lector anuncia con el nombre del médico.") +
+        cards) + '</section>';
+    },
+
+    "cita-fecha": function () {
+      if (!estado.med) return null;
+      var m = med();
+      var primer = (new Date(2026, 10, 1).getDay() + 6) % 7;
+      var filas = "", celdas = [], d;
+      for (var i = 0; i < primer; i++) celdas.push('<td></td>');
+      for (d = 1; d <= 30; d++) {
+        var libre = DISPONIBLES.indexOf(d) > -1, agotado = AGOTADOS.indexOf(d) > -1, txt = fechaTexto(d);
+        if (libre) {
+          var sel = estado.dia === d;
+          celdas.push('<td><button type="button" class="day" data-dia="' + d + '" aria-pressed="' + sel + '" aria-label="' + txt + ', disponible' + (sel ? ', elegido' : '') + '" tabindex="-1">' + d + '</button></td>');
+        } else if (agotado) {
+          celdas.push('<td><button type="button" class="day sold" data-dia="' + d + '" aria-disabled="true" aria-label="' + txt + ', agotado" tabindex="-1">' + d + '</button></td>');
+        } else {
+          celdas.push('<td><span class="day day-none">' + d + '<span class="visually-hidden">, sin atención</span></span></td>');
+        }
+      }
+      while (celdas.length % 7) celdas.push('<td></td>');
+      for (i = 0; i < celdas.length; i += 7) filas += '<tr>' + celdas.slice(i, i + 7).join("") + '</tr>';
+      var cab = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"].map(function (n) { return '<th scope="col" abbr="' + n + '"><span aria-hidden="true">' + n.charAt(0).toUpperCase() + '</span><span class="visually-hidden">' + n + '</span></th>'; }).join("");
+      var horas = estado.dia ? '<fieldset class="hours-inline"><legend>Horas disponibles el ' + fechaTexto(estado.dia) + '</legend><div class="hours">' +
+        HORAS.map(function (h, k) { return '<label class="hour"><input type="radio" name="hora" value="' + h + '"' + (estado.hora === h ? " checked" : "") + '>' + h + '</label>'; }).join("") + '</div></fieldset>' +
+        '<button type="button" class="hora-trigger" id="btn-abrir-horas" aria-haspopup="dialog">' + ICON_CLOCK + '<span class="t"><small>Hora</small><b id="hora-elegida">' + (estado.hora ? estado.hora + ' · tocar para cambiar' : 'Elige una hora · ' + HORAS.length + ' disponibles') + '</b></span>' + CHEV + '</button>'
+        : '<p class="hint">Elige un día disponible para ver sus horas.</p>';
+      return '<section class="view" aria-labelledby="h1">' + pasos(3) +
+        '<a class="back" href="#cita-medico">‹ Cambiar médico</a>' +
+        '<div><h1 id="h1" tabindex="-1">Elige fecha y hora</h1><p class="lead">' + m.nombre + ' · ' + espNombre() + ' · Presencial</p></div>' +
+        flujo('<div class="fecha-grid"><div class="cal-col">' +
+        '<ul class="legend list-unstyled" aria-label="Cómo leer el calendario"><li><span class="sw sw-free" aria-hidden="true">10</span>Disponible: con borde</li><li><span class="sw sw-sold" aria-hidden="true">11</span>Agotado: tachado</li><li><span class="sw sw-sel" aria-hidden="true">12</span>Elegido: relleno</li></ul>' +
+        '<div class="cal-wrap"><table class="cal" aria-describedby="cal-ayuda"><caption>Noviembre de 2026</caption><thead><tr>' + cab + '</tr></thead><tbody>' + filas + '</tbody></table></div>' +
+        '<p id="cal-ayuda" class="hint">Usa las flechas para moverte entre los días y Enter para elegir.</p></div>' +
+        '<div id="zona-horas">' + horas + '</div></div>' +
+        nota("B06 · B05", "El estado de cada día se ve por su forma (borde, tachado, relleno) y el lector lo dice en palabras. La fecha se elige en su propio paso, sin un «Ver más» escondido.") +
+        nota("Responsivo", "En celular la hora se elige en una hoja inferior que no tapa el calendario; se cierra deslizándola hacia abajo o con «Cerrar». En escritorio, calendario y horas van lado a lado.") +
+        '<div id="err-fecha" class="error alert" hidden>' + ICON_ALERT + '<span id="err-fecha-txt"></span></div>' +
+        '<div class="cta-bar"><button type="button" class="btn btn-primary btn-block" id="btn-fecha">Continuar</button></div>') + '</section>';
+    },
+
+    "cita-revisar": function () {
+      if (!estado.hora) return null;
+      var m = med(), ok = estado.acepta;
+      return '<section class="view" aria-labelledby="h1">' + pasos(4) +
+        '<div><h1 id="h1" tabindex="-1">Revisa tu cita</h1><p class="lead">Confirma que todo esté bien antes de reservar.</p></div>' +
+        '<div class="flujo"><div class="flujo-main">' +
+        '<div class="card summary"><dl>' +
+        '<div class="sumrow"><dt>Especialidad</dt><dd><span>' + espNombre() + '</span><a class="change" href="#cita-especialidad">Cambiar<span class="visually-hidden"> especialidad</span></a></dd></div>' +
+        '<div class="sumrow"><dt>Médico</dt><dd><span>' + m.nombre + '</span><a class="change" href="#cita-medico">Cambiar<span class="visually-hidden"> médico</span></a></dd></div>' +
+        '<div class="sumrow"><dt>Fecha y hora</dt><dd><span>' + fechaTexto(estado.dia) + ', ' + estado.hora + '</span><a class="change" href="#cita-fecha">Cambiar<span class="visually-hidden"> fecha y hora</span></a></dd></div>' +
+        '<div class="sumrow"><dt>Lugar</dt><dd>' + CENTRO + ', ' + m.consultorio + '</dd></div>' +
+        '<div class="sumrow"><dt>Modalidad</dt><dd>Presencial</dd></div></dl></div>' +
+        '<section class="consent" aria-labelledby="h-consent"><h2 id="h-consent">Consentimiento informado · cita presencial</h2><ul>' +
+        '<li>Tu atención se registrará en tu historia clínica.</li><li>Puedes cancelar la cita hasta 24 horas antes.</li><li>Tus datos se usan solo para atenderte.</li></ul>' +
+        '<details><summary>Leer el texto completo</summary><p>Declaro conocer que la atención presencial en mi centro de salud tiene como finalidad evaluar mi estado de salud, brindarme orientación y emitir las indicaciones que correspondan según el motivo de la consulta. Autorizo el registro de la atención en mi historia clínica. Texto de ejemplo para el prototipo.</p></details></section>' +
+        nota("B13", "El consentimiento dice «cita presencial», coincide con lo elegido y se resume en 3 puntos; el texto legal queda en «Leer el texto completo».") +
+        '<label class="check" for="acepto"><input type="checkbox" id="acepto"' + (ok ? " checked" : "") + '>Acepto el consentimiento informado</label>' +
+        '<p id="msg-consent" class="status-msg alert"' + (ok ? " hidden" : "") + '>' + ICON_ALERT + '<span>Marca la casilla de consentimiento para habilitar «Reservar cita».</span></p>' +
+        nota("B14", "El botón deshabilitado sigue siendo alcanzable y explica qué falta; el lector lee ese mensaje junto con el botón.") +
+        '<div class="cta-bar"><button type="button" id="btn-reservar" class="btn btn-block ' + (ok ? 'btn-primary' : '') + '" aria-disabled="' + (!ok) + '" aria-describedby="msg-consent">Reservar cita</button></div>' +
+        '</div><section class="resumen card" aria-labelledby="h-ayuda-cita"><h2 id="h-ayuda-cita">Antes de reservar</h2><p>Llega 20 minutos antes con tu DNI.</p><p>Puedes cancelar hasta 24 horas antes para liberar el cupo.</p></section></div>' +
+        '</section>';
+    },
+
+    "cita-confirmada": function () {
+      if (!estado.reservada) return null;
+      var m = med();
+      return '<section class="view" aria-labelledby="h1">' +
+        '<div class="done-badge"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
+        '<div><h1 id="h1" tabindex="-1">Tu cita está reservada</h1><p class="lead">Te enviamos el detalle a tu correo de ejemplo.</p></div>' +
+        '<div class="card detail"><p class="hint">Código de cita</p><p class="code">CIT-2026-00123</p><dl>' +
+        '<dt>Especialidad</dt><dd>' + espNombre() + '</dd><dt>Médico</dt><dd>' + m.nombre + '</dd><dt>Fecha</dt><dd>' + fechaTexto(estado.dia) + '</dd><dt>Hora</dt><dd>' + estado.hora + '</dd><dt>Lugar</dt><dd>' + CENTRO + ', ' + m.consultorio + '</dd></dl></div>' +
+        nota("B07", "La confirmación se anuncia por el lector de pantalla y el foco pasa al título, así la persona sabe que terminó.") +
+        '<div class="actions"><a class="btn btn-primary" href="#inicio">Volver al inicio</a><a class="btn btn-secondary" href="#recetas">Ver mis recetas</a></div></section>';
+    },
+
+    recetas: function () {
+      var tabs = [["anteriores", "Anteriores"], ["mes", "Este mes"], ["proximas", "Próximas"]];
+      var tl = tabs.map(function (t) {
+        var sel = estado.tab === t[0];
+        return '<button type="button" role="tab" class="tab" id="tab-' + t[0] + '" aria-controls="panel-rx" aria-selected="' + sel + '" tabindex="' + (sel ? 0 : -1) + '" data-tab="' + t[0] + '">' + t[1] + '</button>';
+      }).join("");
+      var lista = RECETAS.filter(function (r) { return r.periodo === estado.tab; });
+      var titulo = { anteriores: "Recetas anteriores", mes: "Recetas de noviembre de 2026", proximas: "Recetas próximas" }[estado.tab];
+      var cuerpo = lista.length ? lista.map(function (r) {
+        var chip = r.estado === "recoger" ? '<span class="badge rounded-pill chip chip-warn">' + ICON_CLOCK + 'Por recoger</span>' : '<span class="badge rounded-pill chip chip-ok">' + ICON_OK + 'Entregada</span>';
+        return '<div class="col-md-6"><article class="card rx h-100" aria-labelledby="t-' + r.id + '"><div class="rx-head d-flex flex-wrap justify-content-between align-items-center gap-2"><h3 id="t-' + r.id + '">' + r.especialidad + '</h3>' + chip + '</div>' +
+          '<dl><dt>Dónde</dt><dd>' + r.lugar + '</dd><dt>Emitida el</dt><dd>' + r.emitida + '</dd>' +
+          (r.estado === "recoger" ? '<dt>Recoger hasta</dt><dd>' + r.limite + '</dd>' : '<dt>Entregada el</dt><dd>' + r.entregada + '</dd>') + '</dl>' +
+          '<a class="btn btn-secondary rx-link" href="#receta-detalle" data-rx="' + r.id + '">Ver medicamentos y lugar de recojo<span class="visually-hidden"> de la receta de ' + r.especialidad + '</span></a></article></div>';
+      }).join("") : '<p class="empty">No tienes recetas programadas para los próximos meses.</p>';
+      if (lista.length) cuerpo = '<div class="rx-grid row g-3">' + cuerpo + '</div>';
+      return '<section class="view" aria-labelledby="h1">' +
+        '<div><p class="eyebrow text-uppercase fw-bold">Órdenes médicas</p><h1 id="h1" tabindex="-1">Mis recetas</h1></div>' +
+        '<div role="tablist" class="tablist" aria-label="Periodo de las recetas">' + tl + '</div>' +
+        '<p class="hint solo-tactil">Desliza la lista a la izquierda o a la derecha para cambiar de pestaña. Las pestañas también se pueden tocar.</p>' +
+        nota("B08", "Pestañas reales: se recorren con las flechas, el lector dice cuál está elegida y la elegida lleva ✓ además del color.") +
+        '<div id="panel-rx" role="tabpanel" aria-labelledby="tab-' + estado.tab + '" class="view" tabindex="0"><h2>' + titulo + '</h2>' + cuerpo + '</div>' +
+        nota("B12 · B15", "Estados en palabras claras, con ícono y texto: «Por recoger» o «Entregada». Ya no aparecen «RECOGER» y «NO ATENDIDO» juntos ni la sigla «IPRESS».") +
+        nota("Responsivo", "En pantallas táctiles se cambia de pestaña deslizando la lista; el gesto es un atajo y las pestañas siguen funcionando con toque, teclado y lector. En tablet y escritorio las recetas van en 2 columnas.") +
+        '</section>';
+    },
+
+    "receta-detalle": function () {
+      var r = RECETAS.find(function (x) { return x.id === estado.rx; }) || RECETAS[0];
+      var chip = r.estado === "recoger" ? '<span class="badge rounded-pill chip chip-warn">' + ICON_CLOCK + 'Por recoger</span>' : '<span class="badge rounded-pill chip chip-ok">' + ICON_OK + 'Entregada</span>';
+      return '<section class="view" aria-labelledby="h1">' +
+        '<a class="back" href="#recetas">‹ Volver a mis recetas</a>' +
+        '<div class="rx-head d-flex flex-wrap justify-content-between align-items-center gap-2"><h1 id="h1" tabindex="-1">Receta de ' + r.especialidad + '</h1>' + chip + '</div>' +
+        '<p class="lead">' + r.medico + ' · Emitida el ' + r.emitida + '</p>' +
+        '<section class="card" aria-labelledby="h-med"><h2 id="h-med">Medicamento</h2><p><b>' + r.med + '</b></p><p>Cómo usarlo: ' + r.uso + '</p><p>Cantidad: <b>' + r.cantidad + '</b></p>' +
+        '<details><summary>¿Qué significan los términos de la receta?</summary><ul><li><b>Establecimiento:</b> el hospital o centro donde te atendieron (antes «IPRESS»).</li><li><b>Presentación:</b> la forma del medicamento, por ejemplo gotas o tabletas (antes «UM/FF»).</li><li><b>Gota:</b> antes abreviado «GTA».</li></ul></details></section>' +
+        '<section class="pickup" aria-labelledby="h-recojo"><h2 id="h-recojo">' + (r.estado === "recoger" ? '¿Dónde y cuándo recojo?' : 'Dónde se entregó') + '</h2><ul><li>' + r.farmacia + '</li><li>' + r.horario + '</li><li>' + (r.estado === "recoger" ? 'Recoge hasta el ' + r.limite : 'Entregada el ' + r.entregada) + '</li></ul></section>' +
+        nota("B05 · B15", "«Ver receta en PDF» es un botón real con nombre. Las indicaciones están en frases claras, sin siglas, y la receta dice dónde y hasta cuándo recoger.") +
+        '<div class="actions"><button type="button" class="btn btn-primary" id="btn-pdf">Ver receta en PDF</button><a class="btn btn-secondary" href="#recetas">Volver a mis recetas</a></div>' +
+        nota("B03 · B07", "Es una pantalla completa con título, no una ventana flotante sin nombre, y ya no hay una «X» sin texto.") +
+        '</section>';
+    }
+  };
+
+  var REDIRECT = { "cita-medico": "cita-especialidad", "cita-fecha": "cita-especialidad", "cita-revisar": "cita-especialidad", "cita-confirmada": "inicio" };
+
+  /* ---------- Navegación ---------- */
+  function vistaActual() { var h = location.hash.replace("#", ""); return VISTAS[h] ? h : "inicio"; }
+  var primeraCarga = true;
+  function render() {
+    var v = vistaActual();
+    var html = VISTAS[v]();
+    if (html === null) { location.replace("#" + REDIRECT[v]); return; }
+    app.innerHTML = html;
+    var grupo = v.indexOf("cita") === 0 ? "cita" : (v.indexOf("receta") === 0 ? "recetas" : "inicio");
+    $$(".mainnav a").forEach(function (a) { if (a.dataset.nav === grupo) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    document.body.classList.toggle("en-flujo", v.indexOf("cita-") === 0 && v !== "cita-confirmada");
+    var h1 = $("#h1");
+    document.title = h1.textContent + " · EsSalud Digital Responsivo";
+    if (!primeraCarga) {
+      if (estado.foco && $(estado.foco)) { $(estado.foco).focus(); estado.foco = null; }
+      else { h1.focus(); }
+      anunciar(v === "cita-confirmada" ? "Cita reservada. Código CIT-2026-00123." : h1.textContent);
+    }
+    primeraCarga = false;
+    if (v === "cita-fecha") prepararCalendario();
+    window.scrollTo(0, 0);
+  }
+  function anunciar(t) { var a = $("#anuncio"); a.textContent = ""; setTimeout(function () { a.textContent = t; }, 60); }
+  window.addEventListener("hashchange", render);
+
+  /* ---------- Calendario: un solo día en el orden de Tab, flechas para moverse ---------- */
+  function prepararCalendario() {
+    var botones = $$(".cal button.day");
+    var inicial = botones.find(function (b) { return b.getAttribute("aria-pressed") === "true"; }) || botones.find(function (b) { return !b.classList.contains("sold"); });
+    if (inicial) inicial.tabIndex = 0;
+  }
+  function moverDia(desde, delta) {
+    var d = Number(desde.dataset.dia), objetivo = d + delta;
+    while (objetivo >= 1 && objetivo <= 30) {
+      var b = $('.cal button.day[data-dia="' + objetivo + '"]');
+      if (b) { desde.tabIndex = -1; b.tabIndex = 0; b.focus(); return; }
+      objetivo += delta > 0 ? 1 : -1;
+    }
+  }
+
+  /* ---------- Eventos ---------- */
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("button, a");
+    if (!t) return;
+    if (t.dataset.medico) { estado.med = t.dataset.medico; estado.dia = null; estado.hora = null; location.hash = "cita-fecha"; return; }
+    if (t.classList.contains("day")) {
+      if (t.getAttribute("aria-disabled") === "true") { anunciar("El " + fechaTexto(Number(t.dataset.dia)) + " está agotado. Elige un día con borde."); return; }
+      estado.dia = Number(t.dataset.dia); estado.hora = null;
+      estado.foco = '.cal button.day[data-dia="' + estado.dia + '"]';
+      render(); anunciar(fechaTexto(estado.dia) + " elegido. Ahora elige la hora.");
+      return;
+    }
+    if (t.id === "btn-fecha") {
+      var err = $("#err-fecha"), txt = $("#err-fecha-txt");
+      if (!estado.dia) { txt.textContent = "Elige un día disponible del calendario."; err.hidden = false; $(".cal button.day[tabindex='0']").focus(); anunciar(txt.textContent); return; }
+      if (!estado.hora) { txt.textContent = "Elige una hora para el " + fechaTexto(estado.dia) + "."; err.hidden = false; (esMovil() ? $("#btn-abrir-horas") : $('input[name="hora"]')).focus(); anunciar(txt.textContent); return; }
+      location.hash = "cita-revisar"; return;
+    }
+    if (t.id === "btn-reservar") {
+      if (!estado.acepta) { var msg = $("#msg-consent"); msg.classList.add("strong"); $("#acepto").focus(); anunciar("Falta marcar la casilla de consentimiento."); return; }
+      estado.reservada = true; location.hash = "cita-confirmada"; return;
+    }
+    if (t.dataset.tab) { cambiarTab(t.dataset.tab, true); return; }
+    if (t.dataset.rx) { estado.rx = t.dataset.rx; return; }
+    if (t.id === "btn-pdf") {
+      var r = RECETAS.find(function (x) { return x.id === estado.rx; }) || RECETAS[0];
+      $("#pdf-texto").textContent = "Receta de " + r.especialidad + " · " + r.med + " · " + r.cantidad + ".";
+      abrir($("#dlg-pdf"), t); return;
+    }
+    if (t.hasAttribute("data-ayuda")) { abrir($("#dlg-ayuda"), t); return; }
+    if (t.id === "btn-abrir-horas") { abrirHoras(t); return; }
+    if (t.id === "btn-confirmar-hora") {
+      var elegida = $('input[name="hora-sheet"]:checked');
+      if (!elegida) { anunciar("Elige una hora de la lista."); $('input[name="hora-sheet"]').focus(); return; }
+      estado.hora = elegida.value;
+      var inl = $('input[name="hora"][value="' + estado.hora + '"]'); if (inl) inl.checked = true;
+      $("#hora-elegida").textContent = estado.hora + " · tocar para cambiar";
+      $("#err-fecha").hidden = true;
+      $("#dlg-horas").close();
+      anunciar("Hora " + estado.hora + " elegida. Ahora toca Continuar.");
+      return;
+    }
+    if (t.id === "btn-texto") { var on = t.getAttribute("aria-pressed") !== "true"; t.setAttribute("aria-pressed", on); root.classList.toggle("texto-grande", on); guardar("texto", on); return; }
+    if (t.id === "btn-notas") { var vis = t.getAttribute("aria-pressed") !== "true"; t.setAttribute("aria-pressed", vis); root.classList.toggle("sin-notas", !vis); guardar("notas", vis); return; }
+    if (t.hasAttribute("data-close")) { t.closest("dialog").close(); return; }
+  });
+
+  document.addEventListener("submit", function (e) {
+    if (e.target.id !== "f-esp") return;
+    e.preventDefault();
+    var sel = $('input[name="esp"]:checked');
+    if (!sel) { $("#err-esp").hidden = false; var primero = $('.option:not([hidden]) input'); if (primero) primero.focus(); anunciar("Elige una especialidad para continuar."); return; }
+    estado.esp = sel.value; estado.med = null; location.hash = "cita-medico";
+  });
+
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.name === "esp") { $("#err-esp").hidden = true; }
+    if (t.name === "hora") { estado.hora = t.value; $("#err-fecha").hidden = true; }
+    if (t.id === "acepto") {
+      estado.acepta = t.checked;
+      var b = $("#btn-reservar"), msg = $("#msg-consent");
+      b.setAttribute("aria-disabled", String(!t.checked)); b.classList.toggle("btn-primary", t.checked);
+      msg.hidden = t.checked; msg.classList.remove("strong");
+      anunciar(t.checked ? "Consentimiento aceptado. «Reservar cita» está habilitado." : "Reservar cita está deshabilitado hasta marcar la casilla.");
+    }
+  });
+
+  document.addEventListener("input", function (e) {
+    if (e.target.id !== "buscar-esp") return;
+    var q = e.target.value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    var n = 0;
+    $$(".option").forEach(function (o) { var ok = o.dataset.nombre.normalize("NFD").replace(/[̀-ͯ]/g, "").indexOf(q) > -1; o.hidden = !ok; if (ok) n++; });
+    $("#conteo-esp").textContent = n === 1 ? "1 especialidad" : n + " especialidades";
+    anunciar(n === 0 ? "No hay especialidades con ese nombre." : $("#conteo-esp").textContent);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    var t = e.target;
+    if (t.classList && t.classList.contains("day") && t.closest(".cal")) {
+      var mapa = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7 };
+      if (mapa[e.key]) { e.preventDefault(); moverDia(t, mapa[e.key]); }
+      if (e.key === "Home") { e.preventDefault(); var p = $$(".cal button.day")[0]; t.tabIndex = -1; p.tabIndex = 0; p.focus(); }
+      if (e.key === "End") { e.preventDefault(); var u = $$(".cal button.day").pop(); t.tabIndex = -1; u.tabIndex = 0; u.focus(); }
+    }
+    if (t.getAttribute && t.getAttribute("role") === "tab") {
+      var tabs = $$('[role="tab"]'), i = tabs.indexOf(t), j = -1;
+      if (e.key === "ArrowRight") j = (i + 1) % tabs.length;
+      if (e.key === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === "Home") j = 0;
+      if (e.key === "End") j = tabs.length - 1;
+      if (j > -1) { e.preventDefault(); cambiarTab(tabs[j].dataset.tab, true); }
+    }
+  });
+
+  function cambiarTab(id, enfocar) {
+    estado.tab = id;
+    if (enfocar) estado.foco = "#tab-" + id;
+    render();
+    anunciar($("#tab-" + id).textContent + ", pestaña elegida. " + $("#panel-rx h2").textContent + ".");
+  }
+
+  /* ---------- Hoja inferior de horas (móvil) ---------- */
+  function abrirHoras(desde) {
+    $("#horas-sub").textContent = fechaTexto(estado.dia) + " · " + med().nombre;
+    $("#sheet-list").innerHTML = HORAS.map(function (h) { return '<label class="hour"><input type="radio" name="hora-sheet" value="' + h + '"' + (estado.hora === h ? " checked" : "") + '>' + h + '</label>'; }).join("");
+    abrir($("#dlg-horas"), desde);
+    var sel = $('input[name="hora-sheet"]:checked') || $('input[name="hora-sheet"]'); if (sel) sel.focus();
+  }
+  (function arrastre() {
+    var hoja = $("#dlg-horas"), y0 = null, dy = 0;
+    hoja.addEventListener("pointerdown", function (e) {
+      if (!e.target.closest(".sheet-handle, .sheet-head") || e.target.closest("button")) return;
+      y0 = e.clientY; dy = 0; hoja.setPointerCapture(e.pointerId);
+    });
+    hoja.addEventListener("pointermove", function (e) { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); hoja.style.transform = "translateY(" + dy + "px)"; });
+    function soltar() { if (y0 === null) return; y0 = null; hoja.style.transform = ""; if (dy > 90) hoja.close(); }
+    hoja.addEventListener("pointerup", soltar); hoja.addEventListener("pointercancel", soltar);
+  })();
+
+  /* ---------- Deslizar entre pestañas de recetas (táctil) ---------- */
+  var toque = null;
+  document.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse" && e.target.closest("#panel-rx")) toque = { x: e.clientX, y: e.clientY }; else toque = null; });
+  document.addEventListener("pointerup", function (e) {
+    if (!toque) return;
+    var dx = e.clientX - toque.x, dy = e.clientY - toque.y; toque = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+    var orden = ["anteriores", "mes", "proximas"], i = orden.indexOf(estado.tab) + (dx < 0 ? 1 : -1);
+    if (i >= 0 && i < orden.length) cambiarTab(orden[i], true);
+  });
+
+  /* ---------- Diálogos accesibles ---------- */
+  var origen = null;
+  function abrir(dlg, desde) { origen = desde; dlg.showModal(); var b = dlg.querySelector("[data-close]"); if (b) b.focus(); }
+  $$("dialog").forEach(function (d) { d.addEventListener("close", function () { if (origen) origen.focus(); }); });
+
+  /* ---------- Preferencias del visitante ---------- */
+  function guardar(k, v) { try { localStorage.setItem("essalud-" + k, v ? "1" : "0"); } catch (err) {} }
+  function leer(k) { try { return localStorage.getItem("essalud-" + k); } catch (err) { return null; } }
+  if (leer("texto") === "1") { root.classList.add("texto-grande"); $("#btn-texto").setAttribute("aria-pressed", "true"); }
+  if (leer("notas") === "0") { root.classList.add("sin-notas"); $("#btn-notas").setAttribute("aria-pressed", "false"); }
+
+  render();
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body></html>
